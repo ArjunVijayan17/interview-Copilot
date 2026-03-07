@@ -82,22 +82,21 @@ app.post("/analyze", async (req, res) => {
         })
 
         const prompt = `
-You are an AI interview assistant.
+You are an AI interview assistant helping the INTERVIEWER.
 
 Candidate Resume:
 ${resumeTextGlobal}
 
-Interviewer Question:
+Ongoing Transcript:
 ${transcript}
 
-Provide:
+Task: Give the interviewer short, actionable advice on what to ask next.
 
-1. What the interviewer wants
-2. Key points the candidate should mention
-3. Suggested answer structure
-4. Possible follow-up questions
-
-Keep answer concise.
+CRITICAL INSTRUCTIONS - YOU MUST OBEY:
+- ONLY output a maximum of 3 bullet points.
+- NEVER use more than 10 words per bullet point.
+- NO intro sentences, NO outro sentences, NO explanations.
+- ONLY bullet points. Extremely short.
 `
 
         const result = await model.generateContent(prompt)
